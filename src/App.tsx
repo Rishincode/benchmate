@@ -15,9 +15,7 @@ const Attendance = page(() => import('./pages/Attendance/Attendance'), 'Attendan
 const Subjects = page(() => import('./pages/Subjects/Subjects'), 'Subjects')
 const SubjectDetail = page(() => import('./pages/Subjects/SubjectDetail'), 'SubjectDetail')
 const Memory = page(() => import('./pages/Memory/Memory'), 'Memory')
-const Doubts = page(() => import('./pages/Doubts/Doubts'), 'Doubts')
 const Grades = page(() => import('./pages/Grades/Grades'), 'Grades')
-const Recap = page(() => import('./pages/Recap/Recap'), 'Recap')
 const Settings = page(() => import('./pages/Settings/Settings'), 'Settings')
 const NotFound = page(() => import('./pages/NotFound'), 'NotFound')
 
@@ -52,9 +50,7 @@ export function App() {
         <Route path="subjects" element={<Subjects />} />
         <Route path="subjects/:id" element={<SubjectDetail />} />
         <Route path="memory" element={<Memory />} />
-        <Route path="doubts" element={<Doubts />} />
         <Route path="grades" element={<Grades />} />
-        <Route path="recap" element={<Recap />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />
       </Route>

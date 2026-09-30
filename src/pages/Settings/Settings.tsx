@@ -370,7 +370,7 @@ export function Settings() {
         open={confirm === 'reset'}
         onClose={() => setConfirm(null)}
         title="Reset everything?"
-        body="This deletes all your subjects, attendance, tasks, topics, doubts and sessions from this browser. It can’t be undone."
+        body="This deletes all your subjects, attendance, tasks, topics and sessions from this browser. It can’t be undone."
         confirmLabel="Delete everything"
         onConfirm={() => {
           resetAll()

@@ -37,21 +37,9 @@ const FEATURES = [
   },
   {
     n: '04',
-    title: 'Reality check',
-    text: 'Learns that your “1 hour” lab record takes 1h 50m, and plans your week around that.',
+    title: 'Marks needed',
+    text: 'Enter your internals and see the end-sem score each grade needs.',
     color: 'marigold',
-  },
-  {
-    n: '05',
-    title: 'Doubt log',
-    text: 'Every “wait, what?” from class stays on a list until someone’s answered it.',
-    color: 'grape',
-  },
-  {
-    n: '06',
-    title: 'Weekly receipt',
-    text: 'Your week itemised, like a shop receipt. Easy to screenshot and send to the group chat.',
-    color: 'teal',
   },
 ] as const
 

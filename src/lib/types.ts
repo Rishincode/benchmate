@@ -104,20 +104,6 @@ export interface Topic {
   createdAt: string
 }
 
-export type DoubtStatus = 'open' | 'asked' | 'cleared'
-
-export interface Doubt {
-  id: ID
-  subjectId?: ID
-  topicId?: ID
-  question: string
-  askWho?: string
-  status: DoubtStatus
-  answer?: string
-  createdAt: string
-  clearedAt?: string
-}
-
 export type FocusRating = 1 | 2 | 3
 
 export interface FocusSession {
@@ -194,7 +180,6 @@ export interface AppData {
   marks: AttendanceMark[]
   tasks: Task[]
   topics: Topic[]
-  doubts: Doubt[]
   sessions: FocusSession[]
   parked: ParkedThought[]
   settings: Settings

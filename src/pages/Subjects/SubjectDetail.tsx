@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ArrowLeft, ArrowRight, PencilSimple, Plus, SealQuestion } from '@phosphor-icons/react'
+import { ArrowLeft, ArrowRight, PencilSimple, Plus } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Stamp } from '../../components/common/Stamp'
@@ -22,13 +22,12 @@ export function SubjectDetail() {
   const { id } = useParams()
   const subject = useStore((s) => s.subjects.find((x) => x.id === id))
   const slots = useStore((s) => s.slots)
-  const doubts = useStore((s) => s.doubts)
   const settings = useStore((s) => s.settings)
   const attendance = useAttendance()
   const tasks = useTaskViews()
   const topics = useTopicViews()
   const today = useToday()
-  const { editTask, editDoubt } = useUI()
+  const editTask = useUI((s) => s.editTask)
   const [editing, setEditing] = useState(false)
   const [addingTopics, setAddingTopics] = useState(false)
   usePageTitle(subject?.name ?? 'Subject')
@@ -44,7 +43,6 @@ export function SubjectDetail() {
   const mine = topics.filter((t) => t.subjectId === subject.id)
   const units = [...new Set(mine.map((t) => t.unit))]
   const myTasks = tasks.filter((t) => t.subjectId === subject.id)
-  const myDoubts = doubts.filter((d) => d.subjectId === subject.id && d.status !== 'cleared')
   const mySlots = slots.filter((s) => s.subjectId === subject.id).sort((x, y) => x.weekday - y.weekday || x.start.localeCompare(y.start))
   const examIn = subject.examDate && subject.examDate >= today ? daysBetween(today, subject.examDate) : null
   const next = outlook.rows.find((r) => r.state === 'possible')
@@ -193,34 +191,6 @@ export function SubjectDetail() {
           </div>
         </section>
 
-        <section className={clsx('card', styles.wide)}>
-          <div className="card__head">
-            <h2 className="card__title">
-              Open doubts <span className="count">{myDoubts.length}</span>
-            </h2>
-            <Button size="sm" icon={<SealQuestion size={14} />} onClick={() => editDoubt(undefined, { subjectId: subject.id })}>
-              Log doubt
-            </Button>
-          </div>
-          <div className="card__body">
-            {myDoubts.length ? (
-              <ul className={styles.doubts}>
-                {myDoubts.map((d) => (
-                  <li key={d.id}>
-                    <button type="button" onClick={() => editDoubt(d)}>
-                      <span className={clsx('badge', d.status === 'asked' ? 'badge--warn' : 'badge--bad')}>{d.status}</span>
-                      <span>{d.question}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="muted" style={{ fontSize: 'var(--fs-sm)' }}>
-                No open doubts. Either you get it all, or you haven’t been writing them down.
-              </p>
-            )}
-          </div>
-        </section>
       </div>
 
       {editing && <SubjectEditor subject={subject} onClose={() => setEditing(false)} />}

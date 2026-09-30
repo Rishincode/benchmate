@@ -8,7 +8,6 @@ import type {
   AttendanceMark,
   ClassKind,
   ClassSlot,
-  Doubt,
   FocusSession,
   RecallGrade,
   Subject,
@@ -279,63 +278,6 @@ export function demoData(name = 'Sam'): AppData {
   topic(ps, 'Unit 2 · Distributions', 'Binomial & Poisson', [[13, 1], [4, 2]])
   topic(ps, 'Unit 2 · Distributions', 'Normal distribution')
 
-  const findTopic = (name: string) => topics.find((t) => t.name === name)?.id
-
-  // ── Doubts ──────────────────────────────────────────────────────────────
-  const doubt = (d: Omit<Doubt, 'id'>): Doubt => ({ id: uid(), ...d })
-  const doubts: Doubt[] = [
-    doubt({
-      question: 'If BCNF removes more redundancy, why do textbooks still stop at 3NF for most designs?',
-      subjectId: dbms.id,
-      topicId: findTopic('BCNF'),
-      askWho: 'Dr. Meera Rao',
-      status: 'open',
-      createdAt: at(4, 11),
-    }),
-    doubt({
-      question: 'How is the max window size related to the number of sequence-number bits in Go-Back-N vs Selective Repeat?',
-      subjectId: cn.id,
-      topicId: findTopic('Sliding window protocols'),
-      askWho: 'Rahul (lab partner)',
-      status: 'asked',
-      createdAt: at(6, 10),
-    }),
-    doubt({
-      question: 'What does Banker’s algorithm do if a process asks for more than its declared maximum?',
-      subjectId: os.id,
-      topicId: findTopic('Banker’s algorithm'),
-      askWho: 'Dr. Sunita Iyer',
-      status: 'open',
-      createdAt: at(9, 12),
-    }),
-    doubt({
-      question: 'When does the master theorem NOT apply?',
-      subjectId: daa.id,
-      topicId: findTopic('Master theorem'),
-      status: 'cleared',
-      answer:
-        'When f(n) isn’t polynomially bigger or smaller than n^(log_b a) — e.g. T(n) = 2T(n/2) + n log n. Use a recursion tree instead.',
-      createdAt: at(15, 16),
-      clearedAt: at(12, 14),
-    }),
-    doubt({
-      question: 'Verification vs validation — which one is testing?',
-      subjectId: se.id,
-      status: 'cleared',
-      answer:
-        'Verification = building the product right (reviews, inspections). Validation = building the right product (testing against what the user actually needs).',
-      createdAt: at(18, 11),
-      clearedAt: at(17, 20),
-    }),
-    doubt({
-      question: 'Why is sample variance divided by n−1 and not n?',
-      subjectId: ps.id,
-      askWho: 'Prof. R. Das',
-      status: 'open',
-      createdAt: at(2, 13),
-    }),
-  ]
-
   // ── Focus sessions: 3 weeks, sharper late in the evening ────────────────
   const sessions: FocusSession[] = []
   const rotation = [dbms, cn, os, daa, se, ps]
@@ -383,7 +325,6 @@ export function demoData(name = 'Sam'): AppData {
     marks,
     tasks,
     topics,
-    doubts,
     sessions,
     parked: [
       { id: uid(), text: 'Reply to Aditi about fest volunteering', createdAt: at(1, 21) },

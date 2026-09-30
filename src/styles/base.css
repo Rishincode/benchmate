@@ -184,35 +184,4 @@ ol {
   body {
     background: #fff;
   }
-
-  /* Only the element marked .print-area is printed (e.g. the revision sheet). */
-  body:has(.print-area) * {
-    visibility: hidden;
-  }
-
-  .print-area,
-  .print-area * {
-    visibility: visible !important;
-  }
-
-  .print-area {
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
-    padding: 12mm;
-    color: #000;
-  }
-
-  .overlay {
-    position: static;
-    background: none;
-  }
-
-  .modal,
-  .modal__body {
-    max-height: none;
-    overflow: visible;
-    box-shadow: none;
-    border: 0;
-  }
 }

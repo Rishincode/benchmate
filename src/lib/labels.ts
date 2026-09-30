@@ -1,4 +1,4 @@
-import type { ClassKind, DoubtStatus, TaskKind } from './types'
+import type { ClassKind, TaskKind } from './types'
 
 export const TASK_KIND_LABEL: Record<TaskKind, string> = {
   assignment: 'Assignment',
@@ -22,12 +22,6 @@ export const CLASS_KIND_LABEL: Record<ClassKind, string> = {
   lecture: 'Lecture',
   lab: 'Lab',
   tutorial: 'Tutorial',
-}
-
-export const DOUBT_STATUS_LABEL: Record<DoubtStatus, string> = {
-  open: 'Open',
-  asked: 'Asked',
-  cleared: 'Cleared',
 }
 
 export const FOCUS_RATING_LABEL = { 1: 'Foggy', 2: 'Okay', 3: 'Locked in' } as const

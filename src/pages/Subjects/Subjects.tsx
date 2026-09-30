@@ -16,7 +16,6 @@ import styles from './Subjects.module.css'
 export function Subjects() {
   usePageTitle('Subjects')
   const subjects = useStore((s) => s.subjects)
-  const doubts = useStore((s) => s.doubts)
   const slots = useStore((s) => s.slots)
   const attendance = useAttendance()
   const topics = useTopicViews()
@@ -29,7 +28,7 @@ export function Subjects() {
       <PageHeader
         eyebrow="Subjects"
         title="This semester’s lineup."
-        lede="Everything else in Benchmate (classes, tasks, topics, doubts, marks) belongs to one of these."
+        lede="Everything else in Benchmate (classes, tasks, topics, marks) belongs to one of these."
         actions={
           <Button variant="primary" icon={<Plus size={17} />} onClick={() => setAdding(true)}>
             Add subject
@@ -57,7 +56,6 @@ export function Subjects() {
             const studied = mine.filter((t) => t.r !== null)
             const recall = studied.length ? studied.reduce((n, t) => n + (t.r as number), 0) / studied.length : null
             const open = tasks.filter((t) => t.subjectId === s.id).length
-            const q = doubts.filter((d) => d.subjectId === s.id && d.status !== 'cleared').length
             const perWeek = slots.filter((x) => x.subjectId === s.id).length
             const examIn = s.examDate && s.examDate >= today ? daysBetween(today, s.examDate) : null
             return (
@@ -83,10 +81,6 @@ export function Subjects() {
                     <div>
                       <dt>Tasks</dt>
                       <dd className="mono">{open}</dd>
-                    </div>
-                    <div>
-                      <dt>Doubts</dt>
-                      <dd className="mono">{q}</dd>
                     </div>
                   </dl>
                   {examIn !== null && (

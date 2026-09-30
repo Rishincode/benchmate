@@ -1,7 +1,7 @@
 import clsx from 'clsx'
-import { ArrowRight, Brain, Lightning, Play, Plus, SealQuestion, Warning } from '@phosphor-icons/react'
-import { format, formatDistanceToNowStrict } from 'date-fns'
-import { useMemo, useState } from 'react'
+import { ArrowRight, Lightning, Play, Plus, Warning } from '@phosphor-icons/react'
+import { format } from 'date-fns'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../../components/common/PageHeader'
 import { SubjectTag } from '../../components/common/SubjectTag'
@@ -9,29 +9,21 @@ import { TaskRow } from '../../components/common/TaskRow'
 import { Button } from '../../components/ui/Button'
 import { Empty } from '../../components/ui/Empty'
 import { addDaysKey, daysBetween, fmtClock, fmtMin, fromKey, greeting, isoWeekday, minutesOfDay, shortDate } from '../../lib/dates'
-import { bySlipping } from '../../lib/retention'
 import { nextCrunch } from '../../lib/schedule'
 import {
   needsStartToday,
-  useAttendance,
   useNow,
   usePlan,
   useSubjectMap,
   useTaskViews,
   useTimerView,
   useToday,
-  useTopicViews,
 } from '../../store/hooks'
 import { useStore } from '../../store/store'
 import { usePageTitle } from '../../store/title'
 import { useUI } from '../../store/ui'
 import { TodayClasses } from './TodayClasses'
 import styles from './Today.module.css'
-
-function joinPhrases(parts: string[]) {
-  if (parts.length <= 1) return parts[0] ?? ''
-  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
-}
 
 function CrunchBanner() {
   const { weeks, plan, open, today, capacity } = usePlan()
@@ -151,28 +143,14 @@ export function Today() {
   const name = useStore((s) => s.settings.name)
   const settings = useStore((s) => s.settings)
   const slots = useStore((s) => s.slots)
-  const doubts = useStore((s) => s.doubts)
   const today = useToday()
   const now = useNow(60_000)
   const subjects = useSubjectMap()
   const tasks = useTaskViews()
-  const topics = useTopicViews()
-  const attendance = useAttendance()
   const editTask = useUI((s) => s.editTask)
-  const editDoubt = useUI((s) => s.editDoubt)
-  const reviewTopic = useUI((s) => s.reviewTopic)
   usePageTitle('Today')
 
   const startNow = tasks.filter((t) => needsStartToday(t, today))
-  const upNext = tasks.filter((t) => !startNow.includes(t)).slice(0, 3)
-  const fading = useMemo(() => bySlipping(topics).slice(0, 4), [topics])
-  const openDoubts = doubts.filter((d) => d.status !== 'cleared').sort((a, b) => a.createdAt.localeCompare(b.createdAt))
-
-  const stats = [...attendance.entries()].filter(([, a]) => a.pct !== null)
-  const totalHeld = stats.reduce((n, [, a]) => n + a.held, 0)
-  const totalAttended = stats.reduce((n, [, a]) => n + a.attended, 0)
-  const overall = totalHeld ? (totalAttended / totalHeld) * 100 : null
-  const risky = stats.filter(([, a]) => a.health !== 'safe').sort((a, b) => (a[1].pct ?? 0) - (b[1].pct ?? 0))
 
   const nowMin = new Date(now).getHours() * 60 + new Date(now).getMinutes()
   const classesLeft = slots.filter(
@@ -181,9 +159,8 @@ export function Today() {
 
   const phrases: string[] = []
   if (classesLeft) phrases.push(`${classesLeft} ${classesLeft === 1 ? 'class' : 'classes'} left today`)
-  const toStart = tasks.filter((t) => t.daysToStart <= 0).length
-  if (toStart) phrases.push(`${toStart} ${toStart === 1 ? 'thing' : 'things'} to start`)
-  if (fading[0]) phrases.push(`${fading[0].name} is slipping`)
+  if (startNow.length) phrases.push(`${startNow.length} ${startNow.length === 1 ? 'thing' : 'things'} to start`)
+  const lede = phrases.length ? `${phrases.join(' and ')}.` : 'Nothing urgent right now. Good time to get ahead.'
 
   const semWeek = Math.max(1, Math.floor(daysBetween(settings.semesterStart, today) / 7) + 1)
 
@@ -201,16 +178,11 @@ export function Today() {
             {name ? `, ${name}` : ''}.
           </>
         }
-        lede={phrases.length ? `${joinPhrases(phrases)[0].toUpperCase()}${joinPhrases(phrases).slice(1)}.` : 'Nothing urgent right now. Good time to get ahead.'}
+        lede={lede[0].toUpperCase() + lede.slice(1)}
         actions={
-          <>
-            <Button icon={<SealQuestion size={17} />} onClick={() => editDoubt()}>
-              Log doubt
-            </Button>
-            <Button variant="primary" icon={<Plus size={17} />} onClick={() => editTask()}>
-              New task
-            </Button>
-          </>
+          <Button variant="primary" icon={<Plus size={17} />} onClick={() => editTask()}>
+            New task
+          </Button>
         }
       />
 
@@ -260,24 +232,8 @@ export function Today() {
                     </Button>
                   }
                 >
-                  Add an assignment or lab record and we’ll tell you when to start it. Tip: press <span className="kbd">/</span> anywhere.
+                  Add an assignment or lab record and we’ll tell you when to start it.
                 </Empty>
-              )}
-              {upNext.length > 0 && (
-                <div className={styles.upNext}>
-                  <div className="eyebrow">Coming up</div>
-                  <ul>
-                    {upNext.map((t) => (
-                      <li key={t.id} className={styles.upNextRow}>
-                        <SubjectTag subject={t.subjectId ? subjects.get(t.subjectId) : undefined} />
-                        <button type="button" className={styles.upNextTitle} onClick={() => editTask(t)}>
-                          {t.title}
-                        </button>
-                        <span className="mono muted">start {shortDate(t.startBy)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               )}
             </div>
           </section>
@@ -285,131 +241,6 @@ export function Today() {
 
         <aside className={styles.side}>
           <FocusCard />
-
-          <section className="card">
-            <div className="card__head">
-              <h2 className="card__title">Slipping away</h2>
-              <Link to="/memory" className={styles.headLink}>
-                Fade map <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className="card__body">
-              {fading.length ? (
-                <ul className={styles.fadeList}>
-                  {fading.map((t) => {
-                    const subject = subjects.get(t.subjectId)
-                    return (
-                      <li key={t.id} data-color={subject?.color ?? 'none'}>
-                        <button type="button" className={styles.fadeRow} onClick={() => reviewTopic(t.id)}>
-                          <span className={styles.fadeName}>
-                            <strong>{t.name}</strong>
-                            <span className="mono muted">{subject?.code}</span>
-                          </span>
-                          <span className={styles.fadeBar}>
-                            <span style={{ width: `${(t.r ?? 0) * 100}%` }} />
-                          </span>
-                          <span className={clsx('mono', styles.fadePct)}>{Math.round((t.r ?? 0) * 100)}%</span>
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ul>
-              ) : topics.length ? (
-                <Empty icon={<Brain size={22} />} title="Nothing fading">
-                  Everything you’ve studied is still above the review line.
-                </Empty>
-              ) : (
-                <Empty
-                  icon={<Brain size={22} />}
-                  title="No topics yet"
-                  action={
-                    <Link to="/memory" className="btn btn--sm">
-                      Paste your syllabus
-                    </Link>
-                  }
-                >
-                  Add your syllabus topics and we’ll show you what you’re forgetting.
-                </Empty>
-              )}
-            </div>
-          </section>
-
-          <section className="card">
-            <div className="card__head">
-              <h2 className="card__title">Attendance</h2>
-              <Link to="/attendance" className={styles.headLink}>
-                Details <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className="card__body">
-              {overall === null ? (
-                <p className="muted" style={{ fontSize: 'var(--fs-sm)' }}>
-                  Mark a few classes and your numbers show up here.
-                </p>
-              ) : (
-                <>
-                  <div className={styles.attTop}>
-                    <span className={clsx('mono', styles.attBig, overall < settings.threshold && styles.attBad)}>
-                      {overall.toFixed(1)}
-                      <small>%</small>
-                    </span>
-                    <span className="muted" style={{ fontSize: 'var(--fs-sm)' }}>
-                      overall · need {settings.threshold}%
-                    </span>
-                  </div>
-                  {risky.length > 0 ? (
-                    <ul className={styles.attList}>
-                      {risky.slice(0, 3).map(([id, a]) => (
-                        <li key={id}>
-                          <SubjectTag subject={subjects.get(id)} />
-                          <span className={clsx('mono', a.health === 'danger' ? styles.attBad : styles.attWarn)}>{a.pct?.toFixed(1)}%</span>
-                          <span className="muted">
-                            {a.health === 'danger' ? (Number.isFinite(a.mustAttend) ? `attend next ${a.mustAttend}` : 'below the line') : `${a.canSkip} bunk${a.canSkip === 1 ? '' : 's'} left`}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="soft" style={{ fontSize: 'var(--fs-sm)' }}>
-                      Every subject is comfortably safe.
-                    </p>
-                  )}
-                </>
-              )}
-            </div>
-          </section>
-
-          <section className="card">
-            <div className="card__head">
-              <h2 className="card__title">
-                Open doubts <span className="count">{openDoubts.length}</span>
-              </h2>
-              <Link to="/doubts" className={styles.headLink}>
-                Doubt log <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className="card__body">
-              {openDoubts.length ? (
-                <ul className={styles.doubtList}>
-                  {openDoubts.slice(0, 3).map((d) => (
-                    <li key={d.id}>
-                      <button type="button" className={styles.doubt} onClick={() => editDoubt(d)}>
-                        <span className={styles.doubtQ}>{d.question}</span>
-                        <span className={styles.doubtMeta}>
-                          <SubjectTag subject={d.subjectId ? subjects.get(d.subjectId) : undefined} />
-                          <span className="muted">{formatDistanceToNowStrict(Date.parse(d.createdAt))} old</span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <Empty icon={<SealQuestion size={22} />} title="No open doubts">
-                  Log one the moment something doesn’t make sense.
-                </Empty>
-              )}
-            </div>
-          </section>
         </aside>
       </div>
     </div>

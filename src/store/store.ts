@@ -9,7 +9,6 @@ import type {
   AttendanceStatus,
   ClassSlot,
   DayKey,
-  Doubt,
   FocusRating,
   FocusSession,
   ID,
@@ -60,7 +59,6 @@ export function emptyData(): AppData {
     marks: [],
     tasks: [],
     topics: [],
-    doubts: [],
     sessions: [],
     parked: [],
     settings: defaultSettings(),
@@ -75,7 +73,6 @@ export function timerElapsed(t: TimerState, now = Date.now()): number {
 
 type NewSubject = Omit<Subject, 'id' | 'createdAt'>
 type NewTask = Omit<Task, 'id' | 'createdAt' | 'trackedMin' | 'done'> & Partial<Pick<Task, 'trackedMin'>>
-type NewDoubt = Omit<Doubt, 'id' | 'createdAt' | 'status'> & Partial<Pick<Doubt, 'status'>>
 type Snapshot = Omit<AppData, 'settings' | 'onboarded'>
 
 export interface Store extends AppData {
@@ -117,10 +114,6 @@ export interface Store extends AppData {
   reviewTopic: (id: ID, grade: RecallGrade) => void
   deleteTopic: (id: ID) => void
 
-  // Doubts
-  addDoubt: (d: NewDoubt) => Doubt
-  updateDoubt: (id: ID, patch: Partial<Doubt>) => void
-  deleteDoubt: (id: ID) => void
 
   // Focus
   addSession: (s: Omit<FocusSession, 'id'>) => FocusSession
@@ -149,7 +142,6 @@ const DATA_KEYS: (keyof Snapshot)[] = [
   'marks',
   'tasks',
   'topics',
-  'doubts',
   'sessions',
   'parked',
 ]
@@ -227,9 +219,6 @@ export const useStore = create<Store>()(
             marks: s.marks.filter((x) => x.subjectId !== id),
             topics: s.topics.filter((x) => x.subjectId !== id),
             tasks: s.tasks.map((t) => (t.subjectId === id ? { ...t, subjectId: undefined } : t)),
-            doubts: s.doubts.map((d) =>
-              d.subjectId === id ? { ...d, subjectId: undefined, topicId: undefined } : d,
-            ),
             sessions: s.sessions.map((x) =>
               x.subjectId === id ? { ...x, subjectId: undefined, topicId: undefined } : x,
             ),
@@ -322,26 +311,8 @@ export const useStore = create<Store>()(
         deleteTopic: (id) =>
           set((s) => ({
             topics: s.topics.filter((t) => t.id !== id),
-            doubts: s.doubts.map((d) => (d.topicId === id ? { ...d, topicId: undefined } : d)),
             timer: s.timer.link.topicId === id ? { ...s.timer, link: { ...s.timer.link, topicId: undefined } } : s.timer,
           })),
-
-        addDoubt: (input) => {
-          const doubt: Doubt = { status: 'open', ...input, id: uid(), createdAt: nowISO() }
-          set((s) => ({ doubts: [doubt, ...s.doubts] }))
-          return doubt
-        },
-        updateDoubt: (id, patch) =>
-          set((s) => ({
-            doubts: s.doubts.map((d) => {
-              if (d.id !== id) return d
-              const next = { ...d, ...patch }
-              if (patch.status === 'cleared' && !d.clearedAt) next.clearedAt = nowISO()
-              if (patch.status && patch.status !== 'cleared') next.clearedAt = undefined
-              return next
-            }),
-          })),
-        deleteDoubt: (id) => set((s) => ({ doubts: s.doubts.filter((d) => d.id !== id) })),
 
         addSession: (input) => {
           const session = { ...input, id: uid() }

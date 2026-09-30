@@ -8,7 +8,6 @@ import {
   MagnifyingGlass,
   NotePencil,
   Plus,
-  SealQuestion,
 } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -70,7 +69,6 @@ function Palette({ onClose }: { onClose: () => void }) {
   const tasks = useStore((s) => s.tasks)
   const topics = useStore((s) => s.topics)
   const addTask = useStore((s) => s.addTask)
-  const addDoubt = useStore((s) => s.addDoubt)
   const park = useStore((s) => s.park)
   const timerPhase = useStore((s) => s.timer.phase)
   const { editTask, reviewTopic } = useUI()
@@ -123,21 +121,6 @@ function Palette({ onClose }: { onClose: () => void }) {
             estimateMin: parsed.estimateMin,
           })
           toast(`Added “${parsed.title}” — due ${relativeDayInline(parsed.due, today)}`, { tone: 'good' })
-        },
-      })
-      out.push({
-        id: 'add-doubt',
-        group: 'Create',
-        icon: <SealQuestion size={18} />,
-        label: (
-          <>
-            Log doubt <strong>“{text}”</strong>
-          </>
-        ),
-        run: () => {
-          const q = text.replace(/(^|\s)#[\w-]+/g, ' ').replace(/\s+/g, ' ').trim() || text
-          addDoubt({ question: q[0].toUpperCase() + q.slice(1), subjectId: parsed.subjectId })
-          toast('Doubt logged', { tone: 'good' })
         },
       })
       if (timerPhase === 'focus') {
@@ -201,7 +184,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         )
     }
     return out
-  }, [parsed, text, subjectMap, today, timerPhase, tasks, topics, addTask, addDoubt, park, navigate, editTask, reviewTopic])
+  }, [parsed, text, subjectMap, today, timerPhase, tasks, topics, addTask, park, navigate, editTask, reviewTopic])
 
   // Reset the highlight when the result list changes.
   const [lastQ, setLastQ] = useState(q)

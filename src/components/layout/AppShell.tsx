@@ -21,17 +21,15 @@ function useNavBadges(): Record<string, { n: number; tone?: 'bad' }> {
   const tasks = useTaskViews()
   const topics = useTopicViews()
   const attendance = useAttendance()
-  const doubts = useStore((s) => s.doubts)
   const today = useToday()
   return useMemo(() => {
     const danger = [...attendance.values()].filter((a) => a.health === 'danger').length
     return {
       '/planner': { n: tasks.filter((t) => needsStartToday(t, today)).length },
       '/memory': { n: topics.filter((t) => t.r !== null && t.r < REVIEW_AT).length },
-      '/doubts': { n: doubts.filter((d) => d.status !== 'cleared').length },
       '/attendance': { n: danger, tone: 'bad' },
     }
-  }, [tasks, topics, attendance, doubts, today])
+  }, [tasks, topics, attendance, today])
 }
 
 function useSemester() {

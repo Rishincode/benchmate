@@ -233,7 +233,7 @@ export function SubjectEditor({ subject, onClose }: { subject?: Subject; onClose
           open={confirm}
           onClose={() => setConfirm(false)}
           title={`Delete ${subject.code}?`}
-          body="Its classes, attendance and topics go with it. Tasks and doubts stay, just without a subject. You can undo straight after."
+          body="Its classes, attendance and topics go with it. Tasks stay, just without a subject. You can undo straight after."
           onConfirm={() => {
             onClose()
             navigate('/subjects')

@@ -41,29 +41,25 @@ Paste your syllabus and every topic becomes a tile that **empties as you forget 
 - an **exam-day forecast**: how much you'd remember on exam morning if you stopped revising today, and the latest date to review each topic so you go in at 85%+
 
 ### 5. Parking Lot inside the focus timer
-When a stray thought hits mid-session ("reply to Aditi", "check the fest date"), park it as a sticky note instead of picking up your phone. When the session ends, sort each note into a **task**, a **doubt**, or the bin.
+When a stray thought hits mid-session ("reply to Aditi", "check the fest date"), park it as a sticky note instead of picking up your phone. When the session ends, turn each note into a **task** or bin it.
 
-### 6. Doubt Log that turns into a revision sheet
-Every *"wait, what?"* from class goes on a board: **Open → Asked → Cleared**. Doubts older than a week get flagged. Each cleared doubt keeps your answer in your own words, and the **Revision Sheet** prints all of them grouped by subject: a sheet made of exactly the things you found hard.
-
-### 7. Marks Needed: works out your end-sem target
+### 6. Marks Needed: works out your end-sem target
 Enter internal marks as they come out. For every grade (O, A+, A…) Benchmate shows the end-sem score you need, which grades are **already secured** and which are **out of reach**. It respects your college's "minimum marks in the final" rule. An **SGPA planner** lets you pick a target grade per subject and see the projected SGPA.
 
-### 8. Weekly Receipt and sharpest hours
-Your week, printed like a **shop receipt**: focus time per subject, sessions, tasks done, classes attended, bunks used, topics revised, doubts cleared, an effort rating and a barcode. Save it as a PNG or share it. After each focus session you rate it (Foggy / Okay / Locked in), and Benchmate works out your **sharpest 2-hour window** of the day.
+### 7. Sharpest hours
+After each focus session you rate it (Foggy / Okay / Locked in), and Benchmate works out your **sharpest 2-hour window** of the day, shown on the Focus page.
 
 ### Tap, don't type
 Almost everything is picked from chips instead of typed:
 - **Setup** is three short steps: pick your branch and year, tap your subjects from a built-in catalogue of common B.Tech subjects (CSE, IT, ECE, EEE, Mech, Civil), then tap when classes started and how long the semester runs. Standard syllabus topics come with each subject, so the Fade Map is ready straight away.
 - **New task:** tap the kind of work and the subject, and a title like *"DBMS Assignment 4"* fills itself in. Due date and length are chips too.
 - **Classes:** tap the start time, length and days. Rooms you've used before appear as chips.
-- **Doubts:** tap the subject and topic, then a starter such as *"What's the difference between…"*.
 - **Settings:** common values are one tap. Attendance you missed before joining is entered with − / + steppers.
 
 Typing boxes are still there whenever you want something custom.
 
 ### Everyday tools
-- **Today** dashboard: classes with one-tap attendance, what to start now, fading topics, open doubts
+- **Today**, kept deliberately short: today's classes with one-tap attendance, what to start now, and a one-tap focus timer
 - **Quick add (⌘K / Ctrl K or `/`)** with natural language: `DBMS assignment 3 fri 2h`, `#cn lab record by 14 oct 90m`
 - **Weekly timetable** (grid on desktop, day tabs on phones)
 - **Focus timer** linked to a subject, task or topic, with time credited to the task automatically; it keeps running across pages and tab reloads
@@ -127,13 +123,13 @@ src/
     retention.ts    forgetting curve / spaced review
     grades.ts       marks-needed + SGPA
     quickadd.ts     natural-language task parser
-    recap.ts        weekly receipt + sharpest hours
+    recap.ts        sharpest-hours stats for the focus page
     __tests__/      Vitest specs
   store/          Zustand store, derived-data hooks, seed data, UI state
   components/
     ui/             Buttons, fields, modal, segmented control, toasts
     common/         Subject tag, stamp, task row, topic tile, charts
-    forms/          Task / doubt editors, topic review, session rating
+    forms/          Task editor, topic review, session rating
     global/         Command palette, timer watcher, theme sync
     layout/         App shell: sidebar, icon rail, mobile tab bar
   pages/          One folder per screen (+ its CSS module)
@@ -162,7 +158,7 @@ src/
 
 ## Design notes
 
-The look is **paper and ink**: warm off-white paper, a black notebook-spine sidebar, 1.5px ink borders, hard offset shadows and a single highlighter-yellow accent. It uses **flat colour only**, with no gradients, glassmorphism or glow. Each subject gets one flat colour that carries through tags, timetable blocks, charts and tiles. Details from real stationery (rubber stamps, sticky notes with tape, a torn-edge receipt, handwritten margin notes) give the app some personality without getting in the way.
+The look is **paper and ink**: warm off-white paper, a black notebook-spine sidebar, 1.5px ink borders, hard offset shadows and a single highlighter-yellow accent. It uses **flat colour only**, with no gradients, glassmorphism or glow. Each subject gets one flat colour that carries through tags, timetable blocks, charts and tiles. Details from real stationery (rubber stamps, sticky notes with tape, handwritten margin notes) give the app some personality without getting in the way.
 
 Accessibility: keyboard navigation throughout, visible focus rings, focus-trapped dialogs, ARIA roles on custom controls, and `prefers-reduced-motion` support. Layouts adapt from a full sidebar (desktop) to an icon rail (tablet) to a bottom tab bar with sheet dialogs (phone).
 
@@ -175,6 +171,6 @@ All data lives in your browser's `localStorage`. Nothing is sent anywhere. Use *
 ## Future scope
 
 - Optional cloud sync and login so data follows you across devices
-- Shared timetables and doubt boards for a class section
+- Shared timetables for a class section
 - Import the timetable from a photo or PDF
 - Push reminders for start-by dates and reviews

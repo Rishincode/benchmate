@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { CalendarCheck, SealQuestion, Trash } from '@phosphor-icons/react'
+import { CalendarCheck, Trash } from '@phosphor-icons/react'
 import { format, formatDistanceToNowStrict } from 'date-fns'
 import { daysBetween, fromKey, shortDate, todayKey } from '../../lib/dates'
 import {
@@ -18,7 +18,6 @@ import type { RecallGrade } from '../../lib/types'
 import { useNow } from '../../store/hooks'
 import { useStore } from '../../store/store'
 import { toast } from '../../store/toast'
-import { useUI } from '../../store/ui'
 import { withUndo } from '../../store/undo'
 import { RetentionCurve } from '../common/RetentionCurve'
 import { Button } from '../ui/Button'
@@ -37,7 +36,6 @@ export function TopicReview({ topicId, onClose }: { topicId: string; onClose: ()
   const subject = useStore((s) => s.subjects.find((x) => x.id === topic?.subjectId))
   const reviewTopic = useStore((s) => s.reviewTopic)
   const deleteTopic = useStore((s) => s.deleteTopic)
-  const editDoubt = useUI((s) => s.editDoubt)
   const now = useNow(60_000)
   if (!topic) return null
 
@@ -66,7 +64,6 @@ export function TopicReview({ topicId, onClose }: { topicId: string; onClose: ()
           {topic.unit}
         </>
       }
-      footerSplit
       footer={
         <>
           <Button
@@ -78,15 +75,6 @@ export function TopicReview({ topicId, onClose }: { topicId: string; onClose: ()
             }}
           >
             Remove topic
-          </Button>
-          <Button
-            icon={<SealQuestion size={16} />}
-            onClick={() => {
-              onClose()
-              editDoubt(undefined, { subjectId: topic.subjectId, topicId: topic.id })
-            }}
-          >
-            Log a doubt
           </Button>
         </>
       }

@@ -120,33 +120,6 @@
   gap: 8px;
 }
 
-.doubts {
-  display: grid;
-  gap: 6px;
-}
-
-.doubts button {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: var(--r-sm);
-  background: var(--card-2);
-  border: 1px solid var(--hair);
-  font-size: var(--fs-sm);
-}
-
-.doubts button:hover {
-  border-color: var(--ink-3);
-}
-
-.doubts :global(.badge) {
-  text-transform: capitalize;
-  margin-top: 1px;
-}
-
 @media (max-width: 767px) {
   .hero {
     grid-template-columns: auto minmax(0, 1fr);

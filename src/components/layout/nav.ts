@@ -6,8 +6,6 @@ import {
   GearSix,
   House,
   ListChecks,
-  Receipt,
-  SealQuestion,
   Target,
   Timer,
   type Icon,
@@ -47,13 +45,8 @@ export const NAV: NavGroup[] = [
     title: 'Exam prep',
     items: [
       { to: '/memory', label: 'Fade map', icon: Brain, keywords: 'memory revision forgetting topics review syllabus' },
-      { to: '/doubts', label: 'Doubt log', icon: SealQuestion, keywords: 'questions confusion' },
       { to: '/grades', label: 'Marks needed', icon: Target, keywords: 'grades sgpa internal marks target' },
     ],
-  },
-  {
-    title: 'Look back',
-    items: [{ to: '/recap', label: 'Weekly receipt', icon: Receipt, keywords: 'recap summary stats insights' }],
   },
 ]
 

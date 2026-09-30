@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ArrowRight, Check, CloudFog, Lightning, SealQuestion, Smiley } from '@phosphor-icons/react'
+import { ArrowRight, Check, CloudFog, Lightning, Smiley } from '@phosphor-icons/react'
 import { addDaysKey, fmtMin, todayKey } from '../../lib/dates'
 import { FOCUS_RATING_LABEL } from '../../lib/labels'
 import type { FocusRating } from '../../lib/types'
@@ -27,7 +27,6 @@ export function SessionRating({ sessionId }: { sessionId: string }) {
   const dismiss = useStore((s) => s.dismissRating)
   const unpark = useStore((s) => s.unpark)
   const addTask = useStore((s) => s.addTask)
-  const addDoubt = useStore((s) => s.addDoubt)
 
   if (!session) return null
 
@@ -90,17 +89,6 @@ export function SessionRating({ sessionId }: { sessionId: string }) {
                       }}
                     >
                       <ArrowRight size={12} weight="bold" /> Task
-                    </button>
-                    <button
-                      type="button"
-                      className="qchip"
-                      onClick={() => {
-                        addDoubt({ question: p.text, subjectId: session.subjectId })
-                        unpark(p.id)
-                        toast('Added to your doubt log')
-                      }}
-                    >
-                      <SealQuestion size={12} weight="bold" /> Doubt
                     </button>
                     <button type="button" className="qchip" aria-label="Dismiss" onClick={() => unpark(p.id)}>
                       <Check size={12} weight="bold" />

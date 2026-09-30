@@ -4,9 +4,14 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 20px;
   align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 24px;
 }
 
 .main,
@@ -236,43 +241,6 @@
   border-color: var(--ink-3);
 }
 
-/* ── Up next ─────────────────────────────────────────────────────────────── */
-
-.upNext {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--hair-2);
-  display: grid;
-  gap: 8px;
-}
-
-.upNextRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-sm);
-  padding: 4px 0;
-}
-
-.upNextRow > :last-child {
-  font-size: var(--fs-xs);
-  white-space: nowrap;
-}
-
-.upNextTitle {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--ink-2);
-}
-
-.upNextTitle:hover {
-  color: var(--ink);
-}
-
 /* ── Focus card ──────────────────────────────────────────────────────────── */
 
 .focusCard {
@@ -374,169 +342,19 @@
   color: var(--marker);
 }
 
-/* ── Fading topics ───────────────────────────────────────────────────────── */
-
-.fadeList {
-  display: grid;
-  gap: 4px;
-}
-
-.fadeRow {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px 38px;
-  align-items: center;
-  gap: 12px;
-  padding: 8px;
-  margin: 0 -8px;
-  width: calc(100% + 16px);
-  border-radius: var(--r-sm);
-  text-align: left;
-}
-
-.fadeRow:hover {
-  background: var(--paper-2);
-}
-
-.fadeName {
-  display: grid;
-  min-width: 0;
-  font-size: var(--fs-sm);
-}
-
-.fadeName strong {
-  font-weight: 650;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.fadeName span {
-  font-size: 0.6875rem;
-}
-
-.fadeBar {
-  height: 8px;
-  border-radius: 8px;
-  background: var(--paper-2);
-  overflow: hidden;
-}
-
-.fadeBar span {
-  display: block;
-  height: 100%;
-  background: var(--c);
-  opacity: 0.85;
-}
-
-.fadePct {
-  font-size: var(--fs-xs);
-  text-align: right;
-  color: var(--ink-2);
-}
-
-/* ── Attendance mini ─────────────────────────────────────────────────────── */
-
-.attTop {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-
-.attBig {
-  font-size: 2.4rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.attBig small {
-  font-size: 1.1rem;
-  margin-left: 2px;
-  color: var(--ink-3);
-}
-
-.attBad {
-  color: var(--bad);
-}
-
-.attWarn {
-  color: var(--warn);
-}
-
-.attList {
-  display: grid;
-  gap: 8px;
-}
-
-.attList li {
-  display: grid;
-  grid-template-columns: auto 56px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-sm);
-}
-
-.attList li > :last-child {
-  font-size: var(--fs-xs);
-  text-align: right;
-}
-
-/* ── Doubts mini ─────────────────────────────────────────────────────────── */
-
-.doubtList {
-  display: grid;
-  gap: 8px;
-}
-
-.doubt {
-  width: 100%;
-  display: grid;
-  gap: 8px;
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: var(--r-sm);
-  background: var(--card-2);
-  border: 1px solid var(--hair);
-  transition: border-color 0.15s;
-}
-
-.doubt:hover {
-  border-color: var(--ink-3);
-}
-
-.doubtQ {
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.doubtMeta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-xs);
-}
-
 @media (max-width: 1100px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* On narrower screens the focus button comes first. */
   .side {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: static;
+    order: -1;
   }
 }
 
 @media (max-width: 767px) {
-  .side {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
   .banner {
     display: grid;
