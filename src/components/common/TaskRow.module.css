@@ -1,0 +1,86 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 4px 12px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row > :first-child {
+  margin-top: 2px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  border-radius: var(--r-xs);
+}
+
+.body:hover .title {
+  text-decoration: underline;
+  text-decoration-color: var(--hair-2);
+  text-underline-offset: 3px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title {
+  font-weight: 620;
+  line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--hair-2);
+}
+
+.urgent {
+  color: var(--bad);
+  font-weight: 650;
+}
+
+.adjusted {
+  color: var(--warn);
+  margin-left: 1px;
+}
+
+.progress {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--paper-2);
+  overflow: hidden;
+  max-width: 260px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  border-radius: inherit;
+}

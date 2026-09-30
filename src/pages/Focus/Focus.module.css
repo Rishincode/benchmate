@@ -1,0 +1,348 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.left {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.below {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Timer ───────────────────────────────────────────────────────────────── */
+
+.timer {
+  padding: 22px clamp(18px, 3vw, 32px) 26px;
+  display: grid;
+  gap: 20px;
+}
+
+.timerBreak {
+  background: var(--leaf-soft);
+}
+
+.timerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.phaseDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.timerBreak .phaseDot {
+  background: var(--leaf);
+}
+
+.phaseLive {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.customForm {
+  display: contents;
+}
+
+.customInput {
+  width: 74px;
+  height: 30px;
+  border-radius: 30px;
+  border: 1px dashed var(--hair-2);
+  background: transparent;
+  text-align: center;
+  font-size: var(--fs-xs);
+}
+
+.customInput:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--ink);
+}
+
+.clock {
+  font-size: clamp(4.5rem, 3rem + 7vw, 9.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.ruler {
+  display: grid;
+  gap: 6px;
+}
+
+.ticks {
+  display: flex;
+  align-items: flex-end;
+  height: 34px;
+}
+
+.tick {
+  flex: 1;
+  height: 60%;
+  background: var(--hair-2);
+  border-radius: 2px;
+  transition:
+    background-color 0.3s,
+    height 0.3s var(--ease);
+}
+
+.tickFive {
+  height: 100%;
+}
+
+.tickDone {
+  background: var(--ink);
+}
+
+.tickNow {
+  background: var(--marker);
+  height: 100%;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.rulerLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+}
+
+.linkRow {
+  display: grid;
+  gap: 14px;
+}
+
+.linkGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.onWhat {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.breakText {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Parking lot ─────────────────────────────────────────────────────────── */
+
+.lot {
+  position: sticky;
+  top: 24px;
+}
+
+.parkForm {
+  display: flex;
+  gap: 8px;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  padding: 8px 2px 4px;
+}
+
+.note {
+  position: relative;
+  min-height: 96px;
+  padding: 18px 12px 10px;
+  background: #fde68a;
+  color: #2a261c;
+  border-radius: 2px 2px 10px 2px;
+  box-shadow: 2px 3px 0 rgb(27 26 23 / 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note:nth-child(3n + 2) {
+  background: #fbcfe0;
+}
+
+.note:nth-child(3n + 3) {
+  background: #c9ecd8;
+}
+
+/* A strip of tape holding the note down. */
+.note::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 46px;
+  height: 14px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(27 26 23 / 0.08);
+}
+
+.noteText {
+  font-size: 1.12rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.noteTime {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  opacity: 0.55;
+}
+
+.noteX {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.note:hover .noteX,
+.noteX:focus-visible {
+  opacity: 0.7;
+}
+
+.noteX:hover {
+  background: rgb(0 0 0 / 0.08);
+}
+
+.emptyLot {
+  border: var(--bw) dashed var(--hair-2);
+  border-radius: var(--r-sm);
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 1.1rem;
+}
+
+/* ── Sessions ────────────────────────────────────────────────────────────── */
+
+.sessions {
+  display: grid;
+}
+
+.sessions li {
+  display: grid;
+  grid-template-columns: 64px auto 52px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hair);
+  font-size: var(--fs-xs);
+}
+
+.sessions li:first-child {
+  border-top: 0;
+}
+
+.rating {
+  color: var(--ink-3);
+}
+
+.rating1 {
+  color: var(--slate);
+}
+
+.rating2 {
+  color: var(--warn);
+}
+
+.rating3 {
+  color: var(--good);
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lot {
+    position: static;
+  }
+
+  .notes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  .controls :global(.btn) {
+    flex: 1;
+  }
+
+  .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hint {
+    display: none;
+  }
+}

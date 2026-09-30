@@ -1,0 +1,242 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.receiptCol {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.weekNav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.receiptWrap {
+  width: 100%;
+  max-width: 380px;
+  rotate: -0.8deg;
+  filter: drop-shadow(4px 5px 0 rgb(27 26 23 / 0.16));
+}
+
+:root[data-theme='dark'] .receiptWrap {
+  filter: drop-shadow(4px 5px 0 rgb(0 0 0 / 0.5));
+}
+
+/* The receipt always stays white paper, even in dark mode — it's a printout. */
+.receipt {
+  background: #fdfcf7;
+  color: #232019;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  padding: 30px 24px 34px;
+  display: grid;
+  gap: 1px;
+  letter-spacing: 0.01em;
+}
+
+.center {
+  text-align: center;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.small {
+  font-size: 11px;
+  color: #6f6a5d;
+  white-space: pre;
+}
+
+.center.small,
+.center .small {
+  white-space: normal;
+}
+
+.rule {
+  border-top: 1.5px dashed #232019;
+  margin: 10px 0;
+  opacity: 0.6;
+}
+
+.ruleDouble {
+  border-top: 3px double #232019;
+  margin: 10px 0;
+}
+
+.section {
+  font-weight: 700;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: pre;
+}
+
+.line > span:last-child {
+  text-align: right;
+}
+
+.lineStrong {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.dots {
+  flex: 1;
+  border-bottom: 1.5px dotted #b6b09f;
+  transform: translateY(-4px);
+  min-width: 12px;
+}
+
+.barcode {
+  width: 100%;
+  height: 48px;
+  margin: 8px 0 2px;
+  color: #232019;
+}
+
+.thanks {
+  margin-top: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.aside {
+  display: grid;
+  gap: 20px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kpi {
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 6px 0 8px;
+}
+
+.kpiUnit {
+  font-size: var(--fs-md);
+  margin-left: 6px;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-3);
+}
+
+.up {
+  color: var(--good);
+}
+
+.down {
+  color: var(--bad);
+}
+
+.days {
+  height: 170px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.day {
+  display: grid;
+  grid-template-rows: 18px minmax(0, 1fr) 20px;
+  justify-items: center;
+  gap: 4px;
+}
+
+.dayVal {
+  font-size: 0.625rem;
+  color: var(--ink-2);
+  align-self: end;
+  white-space: nowrap;
+}
+
+.dayStack {
+  width: 100%;
+  max-width: 44px;
+  display: flex;
+  flex-direction: column-reverse;
+  background: var(--paper-2);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.dayStack span {
+  display: block;
+  width: 100%;
+  background: var(--c);
+  border-top: 1.5px solid var(--card);
+}
+
+.dayName {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-3);
+}
+
+.dayToday .dayName {
+  background: var(--marker);
+  color: var(--marker-ink);
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+.dayFuture .dayStack {
+  background: transparent;
+  border: 1.5px dashed var(--hair-2);
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receiptWrap {
+    rotate: 0deg;
+  }
+
+  .receipt {
+    padding: 26px 18px 30px;
+    font-size: 12px;
+  }
+}

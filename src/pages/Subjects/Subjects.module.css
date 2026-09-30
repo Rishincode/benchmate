@@ -1,0 +1,129 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--card);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition:
+    transform 0.14s var(--ease),
+    box-shadow 0.14s;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--c);
+}
+
+.top {
+  background: var(--c);
+  color: #fff;
+  padding: 16px 18px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 92px;
+  border-bottom: var(--bw) solid var(--border);
+}
+
+.code {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: rgb(0 0 0 / 0.78);
+}
+
+:root[data-theme='dark'] .code {
+  color: rgb(0 0 0 / 0.72);
+}
+
+.stamp {
+  background: var(--card);
+  rotate: 4deg;
+}
+
+.body {
+  padding: 14px 18px 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.name {
+  font-size: var(--fs-md);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.faculty {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 6px;
+  border-top: 1px dashed var(--hair-2);
+  padding-top: 10px;
+}
+
+.stats div {
+  display: grid;
+  gap: 1px;
+}
+
+.stats dt {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+
+.exam {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--bad-bg);
+  color: var(--bad);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.add {
+  min-height: 240px;
+  border: var(--bw) dashed var(--hair-2);
+  border-radius: var(--r);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-weight: 650;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.add:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}

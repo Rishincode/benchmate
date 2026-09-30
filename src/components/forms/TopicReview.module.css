@@ -1,0 +1,130 @@
+.wrap {
+  display: grid;
+  gap: 18px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.big {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.meta {
+  display: flex;
+  gap: 20px;
+  font-size: var(--fs-sm);
+}
+
+.meta > div {
+  display: grid;
+  gap: 2px;
+}
+
+.meta span {
+  font-size: var(--fs-xs);
+}
+
+.chart {
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  padding: 14px 10px 6px;
+  background: var(--card-2);
+}
+
+.askTitle {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grade {
+  --g: var(--ink-3);
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  border: var(--bw) solid var(--hair-2);
+  background: var(--card);
+  transition:
+    transform 0.12s var(--ease),
+    border-color 0.15s,
+    box-shadow 0.12s;
+  align-content: start;
+}
+
+.grade:hover {
+  border-color: var(--g);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--g);
+}
+
+.g0 {
+  --g: var(--bad);
+}
+
+.g1 {
+  --g: var(--warn);
+}
+
+.g2 {
+  --g: var(--good);
+}
+
+.g3 {
+  --g: var(--cobalt);
+}
+
+.gradeLabel {
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gradeLabel::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--g);
+}
+
+.gradeHint {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+.gradeNext {
+  font-size: 0.6875rem;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .grades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .big {
+    font-size: 2rem;
+  }
+}

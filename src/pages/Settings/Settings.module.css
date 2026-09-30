@@ -1,0 +1,206 @@
+.layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 760px);
+  gap: 32px;
+  align-items: start;
+}
+
+.toc {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 2px;
+}
+
+.toc a {
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.toc a:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.sections {
+  display: grid;
+  gap: 20px;
+}
+
+.section {
+  background: var(--card);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r);
+  scroll-margin-top: 24px;
+}
+
+.sectionHead {
+  padding: 18px 20px 0;
+}
+
+.sectionHead h2 {
+  font-size: var(--fs-md);
+  font-weight: 780;
+}
+
+.sectionHead p {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.sectionBody {
+  padding: 16px 20px 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.holiday {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 6px 0 11px;
+  border-radius: 30px;
+  background: var(--paper-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.holiday button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.holiday button:hover {
+  background: var(--hair-2);
+}
+
+/* ── Grade scale ─────────────────────────────────────────────────────────── */
+
+.scale {
+  display: grid;
+  gap: 6px;
+  max-width: 440px;
+}
+
+.scaleHead,
+.scaleRow {
+  display: grid;
+  grid-template-columns: 90px 100px 100px 34px;
+  gap: 8px;
+  align-items: center;
+}
+
+.scaleHead {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.scaleRow :global(.input) {
+  height: 36px;
+}
+
+/* ── Switch ──────────────────────────────────────────────────────────────── */
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.toggleRow p {
+  font-size: var(--fs-xs);
+  margin-top: 2px;
+}
+
+.switch {
+  width: 46px;
+  height: 26px;
+  border-radius: 26px;
+  background: var(--hair-2);
+  padding: 3px;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.switch span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--ink);
+}
+
+.switch[aria-checked='true'] span {
+  transform: translateX(20px);
+  background: var(--marker);
+}
+
+/* ── Data ────────────────────────────────────────────────────────────────── */
+
+.dataGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dataItem {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hair-2);
+}
+
+.dataItem p {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+
+.about {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  text-align: center;
+  padding: 8px 0 16px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toc {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .dataGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scaleHead,
+  .scaleRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 34px;
+  }
+}

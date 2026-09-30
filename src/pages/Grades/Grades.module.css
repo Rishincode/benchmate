@@ -1,0 +1,382 @@
+.picker {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.subjects {
+  display: grid;
+  gap: 4px;
+  position: sticky;
+  top: 24px;
+}
+
+.subjectBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: var(--bw) solid transparent;
+  text-align: left;
+  font-weight: 650;
+  transition: background-color 0.15s;
+}
+
+.subjectBtn:hover {
+  background: var(--paper-2);
+}
+
+.subjectActive,
+.subjectActive:hover {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 2px 2px 0 var(--c);
+}
+
+.subjectCode {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.subjectCeil {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Assessment table ────────────────────────────────────────────────────── */
+
+.table {
+  display: grid;
+}
+
+.tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 72px 28px;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.th {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-bottom: var(--bw) solid var(--ink);
+  padding-bottom: 8px;
+}
+
+.cellName,
+.cellNum {
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0 8px;
+  min-width: 0;
+  width: 100%;
+  font-size: var(--fs-sm);
+}
+
+.cellName {
+  display: flex;
+  align-items: center;
+}
+
+.cellNum {
+  text-align: right;
+  font-weight: 700;
+}
+
+.cellName:is(input):hover,
+.cellNum:hover {
+  border-color: var(--hair-2);
+}
+
+.cellName:is(input):focus,
+.cellNum:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.pending {
+  background: var(--paper-2);
+}
+
+.invalid {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.finalRow {
+  background: var(--c-soft);
+  border-radius: 6px;
+  border-bottom: 0;
+  margin-top: 6px;
+  padding: 4px 0;
+}
+
+.finalRow > :nth-child(2) {
+  text-align: right;
+  padding-right: 8px;
+}
+
+.addRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+  padding: 10px 8px 0;
+  width: fit-content;
+}
+
+.addRow:hover {
+  color: var(--ink);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+  border-top: 1px dashed var(--hair-2);
+  padding-top: 14px;
+}
+
+.summary > div {
+  display: grid;
+  gap: 2px;
+}
+
+.summary > div + div {
+  border-left: 1px dashed var(--hair-2);
+  padding-left: 14px;
+}
+
+.summary strong {
+  font-size: var(--fs-lg);
+}
+
+.gradeLetter {
+  font-weight: 820;
+  letter-spacing: -0.02em;
+}
+
+/* ── Outlook ─────────────────────────────────────────────────────────────── */
+
+.outlook {
+  display: grid;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 44px 48px minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.band:last-child {
+  border-bottom: 0;
+}
+
+.grade {
+  font-weight: 820;
+  font-size: var(--fs-lg);
+  letter-spacing: -0.03em;
+}
+
+.bandMin {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--paper-2);
+}
+
+.trackFill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.trackMark {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.need {
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+
+.need strong {
+  font-size: var(--fs-md);
+}
+
+.band_secured .grade {
+  color: var(--good);
+}
+
+.band_secured .trackFill {
+  background: var(--good);
+}
+
+.band_secured .need {
+  color: var(--good);
+  font-weight: 700;
+}
+
+.band_out {
+  opacity: 0.45;
+}
+
+.band_out .grade {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.assume {
+  display: flex;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.assume svg {
+  margin-top: 2px;
+}
+
+/* ── SGPA ────────────────────────────────────────────────────────────────── */
+
+.sgpaBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  padding: 14px 18px 18px;
+  align-items: center;
+}
+
+.sgpaTable {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+}
+
+.sgpaRow {
+  display: grid;
+  grid-template-columns: 64px 40px 104px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: var(--fs-xs);
+}
+
+.sgpaSelect {
+  height: 34px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.sgpaNeed {
+  color: var(--ink-2);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.sgpaResult {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--r);
+  background: var(--spine);
+  color: var(--spine-ink);
+}
+
+.sgpaResult :global(.eyebrow) {
+  color: var(--marker);
+}
+
+.sgpaBig {
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+@media (max-width: 1200px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sgpaTable {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .picker {
+    display: block;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subjects {
+    display: none;
+  }
+
+  .sgpaBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .band {
+    grid-template-columns: 36px minmax(0, 1fr) 120px;
+  }
+
+  .bandMin {
+    display: none;
+  }
+
+  .sgpaRow {
+    grid-template-columns: 58px 34px 90px minmax(0, 1fr);
+  }
+}

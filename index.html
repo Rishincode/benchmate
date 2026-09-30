@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Benchmate — the study planner that does the maths</title>
+    <meta
+      name="description"
+      content="Benchmate is a study planner for college students: bunk budget, start-by dates, a fade map of what you're forgetting, a doubt log and a weekly receipt."
+    />
+    <meta name="theme-color" content="#f3efe6" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="Benchmate" />
+    <meta property="og:description" content="The study planner that does the maths for you." />
+    <script>
+      // Apply the saved theme before first paint so there's no flash.
+      try {
+        var saved = JSON.parse(localStorage.getItem('benchmate') || '{}')
+        var pref = (saved.state && saved.state.settings && saved.state.settings.theme) || 'system'
+        var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Benchmate needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

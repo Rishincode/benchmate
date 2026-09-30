@@ -1,0 +1,175 @@
+/* ────────────────────────────────────────────────────────────────────────────
+   Benchmate design tokens
+   Paper + ink. Flat colour only — no gradients, no glass, no glow.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: #f3efe6;
+  --paper-2: #ebe5d7;
+  --paper-3: #e2dbca;
+  --card: #fffcf5;
+  --card-2: #f8f4ea;
+  --spine: #1b1a17;
+  --spine-ink: #f3efe6;
+  --spine-mute: #9b958a;
+  --spine-line: #33312c;
+
+  /* Ink */
+  --ink: #1b1a17;
+  --ink-2: #4b473f;
+  --ink-3: #85806f;
+  --ink-inverse: #fffcf5;
+
+  /* Lines */
+  --border: #1b1a17;
+  --hair: #ddd5c4;
+  --hair-2: #cbc2ae;
+  --dot: #d5ccb9;
+
+  /* Accents */
+  --marker: #ffd84d;
+  --marker-ink: #1b1a17;
+  --focus: #2f5bea;
+
+  --good: #23874f;
+  --good-bg: #d6efdf;
+  --warn: #b7780a;
+  --warn-bg: #fbeabf;
+  --bad: #d1462a;
+  --bad-bg: #fadbd1;
+
+  /* Subject palette (solid + soft tint) */
+  --tomato: #ef603a;
+  --tomato-soft: #fbd9cd;
+  --marigold: #f0ad1f;
+  --marigold-soft: #fae8b9;
+  --leaf: #3ba468;
+  --leaf-soft: #d3ecdb;
+  --cobalt: #3b67ee;
+  --cobalt-soft: #d7e0fb;
+  --grape: #8665e2;
+  --grape-soft: #e3dbf8;
+  --rose: #e5649b;
+  --rose-soft: #f8d7e5;
+  --teal: #179a94;
+  --teal-soft: #caeae7;
+  --sand: #b78a5a;
+  --sand-soft: #efdfcc;
+  --slate: #5d6a7c;
+  --slate-soft: #dce0e6;
+
+  /* Shape */
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r: 13px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --bw: 1.5px;
+  --shadow-hard: 3px 3px 0 var(--ink);
+  --shadow-hard-lg: 5px 5px 0 var(--ink);
+  --shadow-pop: 0 1px 0 var(--hair-2), 0 14px 40px -18px rgb(27 26 23 / 0.35);
+
+  /* Type */
+  --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-hand: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.375rem;
+  --fs-3xl: 3.25rem;
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --rail-w: 76px;
+  --mnav-h: 66px;
+  --topbar-h: 58px;
+  --page-max: 1240px;
+  --gutter: clamp(16px, 3.2vw, 40px);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --dot-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.2' cy='1.2' r='1.05' fill='%23d3cab6'/%3E%3C/svg%3E");
+}
+
+/* Dark: a desk lamp at 1am. Warm, low-contrast paper turns into charcoal. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #151411;
+  --paper-2: #1c1b17;
+  --paper-3: #26241f;
+  --card: #1f1e1a;
+  --card-2: #262520;
+  --spine: #0d0c0a;
+  --spine-ink: #efe9dc;
+  --spine-mute: #8a8477;
+  --spine-line: #25231f;
+
+  --ink: #f1ebde;
+  --ink-2: #c8c1b1;
+  --ink-3: #8f887a;
+  --ink-inverse: #151411;
+
+  --border: #4a463d;
+  --hair: #2e2c27;
+  --hair-2: #3b3832;
+  --dot: #2a2824;
+
+  --marker: #ffd84d;
+  --marker-ink: #151411;
+  --focus: #ffd84d;
+
+  --good: #5cc98a;
+  --good-bg: #183324;
+  --warn: #f2bd46;
+  --warn-bg: #362a10;
+  --bad: #ff7a5c;
+  --bad-bg: #3d1c14;
+
+  --tomato: #ff7650;
+  --tomato-soft: #3e2219;
+  --marigold: #f6bb3a;
+  --marigold-soft: #3a2f14;
+  --leaf: #52c081;
+  --leaf-soft: #1a3325;
+  --cobalt: #6d8fff;
+  --cobalt-soft: #1d2645;
+  --grape: #a68bff;
+  --grape-soft: #2a2442;
+  --rose: #f47fb0;
+  --rose-soft: #3d2130;
+  --teal: #3cc2bb;
+  --teal-soft: #163533;
+  --sand: #d2a676;
+  --sand-soft: #352b1f;
+  --slate: #93a1b5;
+  --slate-soft: #262b33;
+
+  --shadow-hard: 3px 3px 0 #000;
+  --shadow-hard-lg: 5px 5px 0 #000;
+  --shadow-pop: 0 0 0 1px var(--hair-2), 0 18px 50px -20px rgb(0 0 0 / 0.8);
+
+  --dot-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.2' cy='1.2' r='1.05' fill='%23292722'/%3E%3C/svg%3E");
+}
+
+/* Any element can pick up a subject colour with data-color="cobalt" etc. */
+[data-color='tomato'] { --c: var(--tomato); --c-soft: var(--tomato-soft); }
+[data-color='marigold'] { --c: var(--marigold); --c-soft: var(--marigold-soft); }
+[data-color='leaf'] { --c: var(--leaf); --c-soft: var(--leaf-soft); }
+[data-color='cobalt'] { --c: var(--cobalt); --c-soft: var(--cobalt-soft); }
+[data-color='grape'] { --c: var(--grape); --c-soft: var(--grape-soft); }
+[data-color='rose'] { --c: var(--rose); --c-soft: var(--rose-soft); }
+[data-color='teal'] { --c: var(--teal); --c-soft: var(--teal-soft); }
+[data-color='sand'] { --c: var(--sand); --c-soft: var(--sand-soft); }
+[data-color='slate'] { --c: var(--slate); --c-soft: var(--slate-soft); }
+[data-color='none'] { --c: var(--ink-3); --c-soft: var(--paper-2); }
